@@ -22,18 +22,16 @@ use TheFrosty\WpStopCommentSpam\Comments\CommentForm;
 use TheFrosty\WpUtilities\Plugin\PluginFactory;
 use TheFrosty\WpUtilities\WpAdmin\DisablePluginUpdateCheck;
 use function add_action;
-use function comments_open;
 use function defined;
 use function is_admin;
 use function is_readable;
-use function is_singular;
 
 if (is_readable(__DIR__ . '/vendor/autoload.php')) {
     include_once __DIR__ . '/vendor/autoload.php';
 }
 
 $plugin = PluginFactory::create('stop-comment-spam');
-$plugin->addOnCondition(CommentForm::class, static fn(): bool => is_singular() && comments_open());
+$plugin->add(new CommentForm());
 
 if (is_admin()) {
     $plugin->add(new DisablePluginUpdateCheck());
