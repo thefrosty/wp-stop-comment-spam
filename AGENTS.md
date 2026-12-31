@@ -68,5 +68,7 @@ PHPUnit needs a MySQL or MariaDB database. `tests/wp-tests-config.php` reads `WO
 2. Push the version's tag, such as `1.2.3`, for a version that's on `main`. Or make the change in a branch named
    `release/1.2.3`: merging it makes the tag too.
 
-`.github/workflows/publish.yml` then publishes the GitHub release with GitHub's notes. It fails when the tag isn't the
-version in the plugin's header. A version with letters, such as `1.2.3-RC1`, is a pre-release. There's no ZIP.
+`.github/workflows/publish.yml` then publishes the GitHub release with GitHub's notes, and updates the download on the
+store (with the `EDD_STORE_USER` and `EDD_STORE_APPLICATION_PASSWORD` secrets). It fails when the tag isn't the version in
+the plugin's header. A version with letters, such as `1.2.3-RC1`, is a pre-release, which the store doesn't get. There's
+no ZIP.

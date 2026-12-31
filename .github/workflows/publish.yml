@@ -1,7 +1,8 @@
 name: Publish
 
-# Publishes a GitHub release when a version's tag is pushed. Merging a release branch, such as release/1.2.3, does the
-# same, and makes the tag. There's no zip: the plugin is installed with Composer.
+# Publishes a GitHub release when a version's tag is pushed, and updates the download on the store. Merging a release
+# branch, such as release/1.2.3, does the same, and makes the tag. A release that's published by hand pushes its tag too,
+# so then this only updates the store. There's no zip: the plugin is installed with Composer.
 on:
   pull_request:
     types: [ closed ]
@@ -31,7 +32,20 @@ jobs:
 
       # It fails when the version isn't the one in the plugin's header.
       - name: Publish the release
+        id: release
         uses: thefrosty/wp-utilities-dev/actions/create-release@main
         with:
           tag-prefix: none
           version: ${{ github.event_name == 'push' && github.ref_name || '' }}
+
+      # The store gets the version, the date, the changelog and the requirements, but no pre-releases.
+      - name: Update the download on the store
+        if: steps.release.outputs.prerelease == 'false'
+        uses: thefrosty/wp-utilities-dev/actions/edd-release@main
+        with:
+          store-url: https://frosty.media
+          download-id: '248397'
+          username: ${{ secrets.EDD_STORE_USER }}
+          application-password: ${{ secrets.EDD_STORE_APPLICATION_PASSWORD }}
+          file-mode: none
+          tag: ${{ steps.release.outputs.tag }}
