@@ -1,0 +1,37 @@
+name: Publish
+
+# Publishes a GitHub release when a version's tag is pushed. Merging a release branch, such as release/1.2.3, does the
+# same, and makes the tag. There's no zip: the plugin is installed with Composer.
+on:
+  pull_request:
+    types: [ closed ]
+    branches: [ main ]
+  push:
+    tags: [ '[0-9]+.[0-9]+.[0-9]+*' ]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Publish the release
+    # For pull requests, only merged release branches of this repository.
+    if: >-
+      github.event_name == 'push' || (
+        github.event.pull_request.merged &&
+        startsWith(github.head_ref, 'release/') &&
+        github.event.pull_request.head.repo.full_name == github.repository
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.merge_commit_sha }}
+
+      # It fails when the version isn't the one in the plugin's header.
+      - name: Publish the release
+        uses: thefrosty/wp-utilities-dev/actions/create-release@main
+        with:
+          tag-prefix: none
+          version: ${{ github.event_name == 'push' && github.ref_name || '' }}
