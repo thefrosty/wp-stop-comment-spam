@@ -1,42 +1,36 @@
 <?php
 /**
  * Plugin Name: Stop Comment Spam
- * Description: The easiest way to prevent comment spam in the WordPress.
+ * Description: Stops comment spam without a CAPTCHA or an outside service: a signed token that only a browser gets, a honeypot and no trackbacks.
  * Author: Austin Passy
  * Author URI: https://austin.passy.co/
- * Version: 0.1.0
- * Requires at least: 6.6
- * Tested up to: 6.7.1
- * Requires PHP: 8.1
+ * Version: 1.0.0
+ * Requires at least: 7.0
+ * Tested up to: 7.2.0
+ * Requires PHP: 8.4
+ * License: MIT
+ * License URI: https://opensource.org/licenses/MIT
+ * Text Domain: wp-stop-comment-spam
  * Plugin URI: https://github.com/thefrosty/wp-stop-comment-spam
- * GitHub Plugin URI: https://github.com/thefrosty/wp-stop-comment-spam
- * Primary Branch: main
- * Release Asset: true
+ * Update URI: https://github.com/thefrosty/wp-stop-comment-spam
  */
 
 namespace TheFrosty\WpStopCommentSpam;
 
 defined('ABSPATH') || exit;
 
-use TheFrosty\WpStopCommentSpam\Comments\CommentForm;
 use TheFrosty\WpUtilities\Plugin\PluginFactory;
+use TheFrosty\WpUtilities\WpAdmin\DisablePluginAutoUpdates;
 use TheFrosty\WpUtilities\WpAdmin\DisablePluginUpdateCheck;
-use function add_action;
 use function defined;
-use function is_admin;
-use function is_readable;
 
-if (is_readable(__DIR__ . '/vendor/autoload.php')) {
-    include_once __DIR__ . '/vendor/autoload.php';
-}
+$token = new Token();
 
-$plugin = PluginFactory::create('stop-comment-spam');
-$plugin->add(new CommentForm());
-
-if (is_admin()) {
-    $plugin->add(new DisablePluginUpdateCheck());
-}
-
-add_action('plugins_loaded', static function () use ($plugin): void {
-    $plugin->initialize();
-});
+PluginFactory::create('wp-stop-comment-spam', __FILE__)
+    ->add(new Api\TokenRoute($token))
+    ->add(new Comments\CommentForm())
+    ->add(new Comments\Verification($token))
+    // Composer owns updates, not WordPress.
+    ->add(new DisablePluginAutoUpdates())
+    ->add(new DisablePluginUpdateCheck())
+    ->initialize();
