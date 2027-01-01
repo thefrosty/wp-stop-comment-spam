@@ -1,5 +1,9 @@
 # Stop Comment Spam
 
+[![PHP from Packagist](https://img.shields.io/packagist/php-v/thefrosty/wp-stop-comment-spam.svg)](https://packagist.org/packages/thefrosty/wp-stop-comment-spam)
+[![Latest Stable Version](https://img.shields.io/packagist/v/thefrosty/wp-stop-comment-spam.svg)](https://packagist.org/packages/thefrosty/wp-stop-comment-spam)
+[![Total Downloads](https://img.shields.io/packagist/dt/thefrosty/wp-stop-comment-spam.svg)](https://packagist.org/packages/thefrosty/wp-stop-comment-spam)
+[![License](https://img.shields.io/packagist/l/thefrosty/wp-stop-comment-spam.svg)](https://packagist.org/packages/thefrosty/wp-stop-comment-spam)
 ![Build Status](https://github.com/thefrosty/wp-stop-comment-spam/actions/workflows/main.yml/badge.svg)
 
 Stops comment spam in WordPress without a CAPTCHA, an account or an outside service. There's nothing to set up.
@@ -36,13 +40,25 @@ Commenting needs JavaScript. Without it, the form says so.
 
 ## Installation
 
-It's only installed with [Composer](https://getcomposer.org/), on a site that loads Composer's autoloader. The
-repository is private, so Composer has to be told where it is, and needs a GitHub token that can read it:
+It's only installed with [Composer](https://getcomposer.org/), from
+[Packagist](https://packagist.org/packages/thefrosty/wp-stop-comment-spam), on a site that loads Composer's autoloader:
 
 ```shell
-composer config repositories.wp-stop-comment-spam vcs https://github.com/thefrosty/wp-stop-comment-spam
-composer require thefrosty/wp-stop-comment-spam
+composer require thefrosty/wp-stop-comment-spam:^1.0
 ```
+
+Then activate "Stop Comment Spam". There's no ZIP to upload, and WordPress doesn't update it: Composer does.
+
+## Upgrading from 0.1
+
+1.0 is a rewrite: 0.1 only changed the comment form's address with JavaScript, and nothing on the server checked a
+comment. See the [changelog](CHANGELOG.md). What to look at:
+
+- It needs PHP 8.4, WordPress 7.0 and `thefrosty/wp-utilities` 4, which Composer installs.
+- The plugin no longer loads a `vendor/autoload.php` of its own, so the site has to load Composer's.
+- The `wp_stop_comment_spam_comment_form_ids` filter is gone, and not needed: the script finds the form itself.
+- Visitors have to be able to reach the REST API (see [Requirements](#requirements)), and trackbacks are refused unless
+  the `wp_stop_comment_spam_allow_trackbacks` filter allows them.
 
 ## Themes
 
