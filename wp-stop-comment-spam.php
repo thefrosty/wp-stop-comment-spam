@@ -4,7 +4,7 @@
  * Description: Stops comment spam without a CAPTCHA or an outside service: a signed token that only a browser gets, a honeypot and no trackbacks.
  * Author: Austin Passy
  * Author URI: https://austin.passy.co/
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires at least: 7.0
  * Tested up to: 7.2.0
  * Requires PHP: 8.4

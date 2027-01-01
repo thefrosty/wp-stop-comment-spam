@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Changed: `TokenRoute::NAMESPACE` is now `TokenRoute::ROUTE_NAMESPACE`, because PHP 8.6 deprecates class constants with
+  the old name.
+
 ## 1.0.0
 
 A rewrite. Before, the plugin only changed the comment form's address with JavaScript, and nothing on the server checked
