@@ -32,9 +32,9 @@ final class TokenRoute extends RegisterPostRoute
     public const string KEY_EXPIRES = 'expires';
     public const string KEY_TOKEN = 'token';
     public const string KEY_WAIT = 'wait';
-    public const string NAMESPACE = 'wp-stop-comment-spam/v1';
     public const string PARAM_POST = 'post';
     public const string ROUTE = '/token';
+    public const string ROUTE_NAMESPACE = 'wp-stop-comment-spam/v1';
 
     private const string HEADER_CACHE_CONTROL = 'Cache-Control';
     private const string HEADER_CACHE_CONTROL_VALUE = 'no-store';
@@ -55,7 +55,7 @@ final class TokenRoute extends RegisterPostRoute
      */
     public static function getUrl(): string
     {
-        return rest_url(self::NAMESPACE . self::ROUTE);
+        return rest_url(self::ROUTE_NAMESPACE . self::ROUTE);
     }
 
     /**
@@ -65,7 +65,7 @@ final class TokenRoute extends RegisterPostRoute
     public function initializeRoute(WP_REST_Server $server): void
     {
         $this->registerRoute(
-            self::NAMESPACE,
+            self::ROUTE_NAMESPACE,
             self::ROUTE,
             [$this, 'respond'],
             [
